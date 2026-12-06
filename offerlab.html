@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Offer Lab</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050B18;
+    color: #FFFFFF;
+    line-height: 1.7;
+}
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 68px;
+    background: #080F20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+    border-bottom: 1px solid #152746;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.4);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.brand span {
+    font-size: 21px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.5px;
+}
+
+.menu-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #18345F;
+    background: #0D1930;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-button span {
+    display: block;
+    width: 21px;
+    height: 2.5px;
+    background: #176BFF;
+    border-radius: 5px;
+}
+
+.dropdown {
+    position: fixed;
+    top: 76px;
+    right: 15px;
+    width: 190px;
+    background: #0D1930;
+    border: 1px solid #18345F;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    padding: 8px;
+    display: none;
+    z-index: 1001;
+}
+
+.dropdown.show {
+    display: block;
+}
+
+.dropdown button {
+    width: 100%;
+    padding: 13px 15px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: 15px;
+    color: #FFFFFF;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.dropdown button:hover {
+    background: #142C50;
+    color: #176BFF;
+}
+
+main {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 100px 20px 50px;
+    scroll-margin-top: 85px;
+}
+
+.page-heading {
+    background: linear-gradient(135deg, #003B9A, #176BFF);
+    color: white;
+    padding: 30px 24px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border: 1px solid #246FEA;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    color: #D9E6FF;
+    line-height: 1.7;
+}
+
+.about-card {
+    background: #0D1930;
+    padding: 23px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    border: 1px solid #172C4D;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.about-card h2 {
+    font-size: 19px;
+    color: #4D91FF;
+    margin-bottom: 12px;
+    font-weight: 750;
+}
+
+.about-card p {
+    font-size: 15px;
+    color: #B8C4D9;
+    line-height: 1.85;
+}
+
+.about-card ul {
+    padding-left: 21px;
+    color: #B8C4D9;
+    font-size: 15px;
+}
+
+.about-card li {
+    margin-bottom: 9px;
+    padding-left: 3px;
+}
+
+.quote {
+    background: #101F3A;
+    border-left: 4px solid #176BFF;
+    padding: 17px;
+    margin-top: 15px;
+    border-radius: 8px;
+    color: #70A8FF;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* DOWNLOAD APP SECTION */
+.download-section {
+    text-align: center;
+    padding: 30px 15px;
+    margin: 10px 0 25px;
+    background: #0D1930;
+    border: 1px solid #172C4D;
+    border-radius: 14px;
+}
+
+.download-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    gap: 10px;
+    padding: 12px 25px;
+    border-radius: 14px;
+    transition: 0.2s;
+}
+
+.download-link:hover {
+    background: #142C50;
+    transform: translateY(-3px);
+}
+
+.android-icon {
+    width: 65px;
+    height: 65px;
+    fill: #FFFFFF;
+    background: #003B9A;
+    padding: 12px;
+    border-radius: 18px;
+}
+
+.download-link span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.download-link small {
+    color: #70A8FF;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #8FA2C1;
+    font-size: 13px;
+    background: #080F20;
+    border-top: 1px solid #172C4D;
+}
+
+footer strong {
+    color: #4D91FF;
+}
+
+@media(max-width: 480px) {
+    .topbar {
+        padding: 0 15px;
+    }
+
+    main {
+        padding: 90px 14px 35px;
+    }
+
+    .page-heading {
+        padding: 25px 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .about-card {
+        padding: 19px;
+    }
+
+    .about-card h2 {
+        font-size: 17px;
+    }
+
+    .about-card p,
+    .about-card ul {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <img src="https://i.postimg.cc/Pfys3brK/IMG-20261206-115920-982.jpg" alt="Offer Lab Logo">
+        <span>Offer Lab</span>
+    </div>
+
+    <button class="menu-button" onclick="toggleMenu()" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+<div class="dropdown" id="dropdown">
+    <button onclick="showAbout()">About</button>
+</div>
+
+<main id="aboutPage">
+
+    <div class="page-heading">
+        <h1>ABOUT OFFER LAB</h1>
+        <p>Meeting your expectations at your fingertips. Your digital market, everything you need in one place.</p>
+    </div>
+
+    <section class="about-card">
+        <h2>🔷 What is Offer Lab?</h2>
+        <p>
+            Offer Lab is a 'Digital Market' that offers people everyday
+            digital services and products in one place.
+            We help you get things done fast, without stress.
+        </p>
+    </section>
+
+    <section class="about-card">
+        <h2>🔷 What We Do</h2>
+        <p>
+            We help you with digital services such as: designing logos,
+            business cards, websites, selling of airtime and data.
+            We help small businesses, shops, schools, and churches to
+            grow online. Many more services will be provided/made
+            available as time goes on.
+        </p>
+    </section>
+
+    <section class="about-card">
+        <h2>🔷 Who Are We?</h2>
+        <p>
+            Offer Lab was Founded and Developed by Leonard Obukohwo
+            Onoriode, and other team of young Nigerians who love design,
+            technology, and helping people.
+            <br><br>
+            We started Offer Lab because many people find it hard to
+            get a good or a trusted person to help them online.
+            We want to make it easy for everyone.
+        </p>
+    </section>
+
+    <section class="about-card">
+        <h2>🔷 Our Goals</h2>
+        <ul>
+            <li>We want everyone to get what they need in one app.</li>
+            <li>We want to give young people a chance to earn money from their skills.</li>
+            <li>We want people to trust us. You pay safely, and we deliver on time.</li>
+            <li>We want small businesses in Nigeria to look professional and grow.</li>
+        </ul>
+    </section>
+
+    <section class="about-card">
+        <h2>🔷 Our Promise</h2>
+        <ul>
+            <li>Reply fast</li>
+            <li>Deliver quality work</li>
+            <li>Keep your money safe</li>
+            <li>Treat every customer with respect</li>
+        </ul>
+    </section>
+
+    <section class="about-card">
+        <h2>🔷 Why Choose Offer Lab?</h2>
+        <ul>
+            <li>Everything in one app</li>
+            <li>Fast delivery</li>
+            <li>Affordable prices</li>
+            <li>Safe payment</li>
+            <li>Friendly support</li>
+        </ul>
+    </section>
+
+    <section class="about-card">
+        <h2>🔷 Reach out to us</h2>
+        <p>
+            There is a general chat in the app, reach out to the Founder
+            for help or in private chat. Interact with other people using
+            our services. Tell us your ideas, complaints, review,
+            experience. Remember -
+        </p>
+
+        <div class="quote">
+            "Every interaction brings you closer to your destination."
+        </div>
+    </section>
+
+    <!-- DOWNLOAD APP -->
+    <section class="download-section">
+
+        <a
+            href="https://www.appcreator24.com/app4264058-qliwfc"
+            class="download-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Offer Lab App"
+        >
+
+            <svg class="android-icon"
+                 viewBox="0 0 24 24"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.1 10.1 0 0 0 2 17h20a10.1 10.1 0 0 0-4.4-7.52ZM7 13.5a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm10 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"/>
+
+                <path d="M4 18h16v1.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19.5V18Z"/>
+
+                <path d="M6 18v-4h2v4H6Zm10 0v-4h2v4h-2Z"/>
+
+            </svg>
+
+            <span>Download App</span>
+            <small>Get Offer Lab on Android</small>
+
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>Offer Lab</strong><br>
+    Your Digital Market<br>
+    © 2026 Offer Lab. All Rights Reserved.
+</footer>
+
+<script>
+const dropdown = document.getElementById("dropdown");
+
+function toggleMenu() {
+    dropdown.classList.toggle("show");
+}
+
+function showAbout() {
+    dropdown.classList.remove("show");
+
+    document.getElementById("aboutPage").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+document.addEventListener("click", function(event) {
+    const menuButton = document.querySelector(".menu-button");
+
+    if (!dropdown.contains(event.target) &&
+        !menuButton.contains(event.target)) {
+        dropdown.classList.remove("show");
+    }
+});
+</script>
+
+</body>
+  </html>
