@@ -95,7 +95,9 @@ body {
     display: block;
 }
 
-.dropdown button {
+.dropdown button,
+.dropdown a {
+    display: block;
     width: 100%;
     padding: 13px 15px;
     border: none;
@@ -105,9 +107,12 @@ body {
     color: #FFFFFF;
     border-radius: 8px;
     cursor: pointer;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
 }
 
-.dropdown button:hover {
+.dropdown button:hover,
+.dropdown a:hover {
     background: #142C50;
     color: #176BFF;
 }
@@ -293,8 +298,18 @@ footer strong {
 
 </header>
 
+<!-- MENU -->
 <div class="dropdown" id="dropdown">
+
     <button onclick="showAbout()">About</button>
+
+    <a href="https://www.appcreator24.com/app4264058-qliwfc"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="closeMenu()">
+       Download App
+    </a>
+
 </div>
 
 <main id="aboutPage">
@@ -427,8 +442,12 @@ function toggleMenu() {
     dropdown.classList.toggle("show");
 }
 
-function showAbout() {
+function closeMenu() {
     dropdown.classList.remove("show");
+}
+
+function showAbout() {
+    closeMenu();
 
     document.getElementById("aboutPage").scrollIntoView({
         behavior: "smooth",
@@ -441,10 +460,10 @@ document.addEventListener("click", function(event) {
 
     if (!dropdown.contains(event.target) &&
         !menuButton.contains(event.target)) {
-        dropdown.classList.remove("show");
+        closeMenu();
     }
 });
 </script>
 
 </body>
-  </html>
+    </html>
