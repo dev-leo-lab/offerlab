@@ -235,19 +235,61 @@ main {
     font-size: 12px;
 }
 
-footer {
-    text-align: center;
-    padding: 25px 15px;
-    color: #8FA2C1;
-    font-size: 13px;
+/* NORMAL FOOTER + PROFILE */
+.bottom-section {
+    position: relative;
+    width: 100%;
     background: #080F20;
-    border-top: 1px solid #172C4D;
+    border-top: 1px solid #17417D;
+    padding: 13px 15px 12px;
+    text-align: center;
+    z-index: 1;
 }
 
-footer strong {
-    color: #4D91FF;
+.footer-text {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 5px;
 }
 
+.copyright {
+    color: #8FA2C1;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #14294B;
+    padding-top: 10px;
+}
+
+.profile-photo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #176BFF;
+}
+
+.profile-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.verified-badge {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* MOBILE */
 @media(max-width: 480px) {
     .topbar {
         padding: 0 15px;
@@ -276,6 +318,38 @@ footer strong {
     .about-card p,
     .about-card ul {
         font-size: 14px;
+    }
+
+    .bottom-section {
+        padding: 11px 10px 10px;
+    }
+
+    .footer-text {
+        font-size: 12px;
+    }
+
+    .copyright {
+        font-size: 10px;
+        margin-bottom: 9px;
+    }
+
+    .profile {
+        padding-top: 8px;
+        gap: 7px;
+    }
+
+    .profile-photo {
+        width: 29px;
+        height: 29px;
+    }
+
+    .profile-name {
+        font-size: 11px;
+    }
+
+    .verified-badge {
+        width: 15px;
+        height: 15px;
     }
 }
 </style>
@@ -429,11 +503,32 @@ footer strong {
 
 </main>
 
-<footer>
-    <strong>Offer Lab</strong><br>
-    Your Digital Market<br>
-    © 2026 Offer Lab. All Rights Reserved.
-</footer>
+<!-- NORMAL COMBINED FOOTER AND PROFILE -->
+<div class="bottom-section">
+
+    <div class="footer-text">
+        Offer Lab - Meeting your expectations at your fingertips.
+    </div>
+
+    <div class="copyright">
+        © 2026 Offer Lab. All rights reserved.
+    </div>
+
+    <div class="profile">
+        <img
+            class="profile-photo"
+            src="https://i.postimg.cc/jSczGtdC/IMG-20260912-113243-091.jpg"
+            alt="Leonard Obukohwo Onoriode">
+
+        <span class="profile-name">Leonard Obukohwo Onoriode</span>
+
+        <img
+            class="verified-badge"
+            src="https://i.postimg.cc/VN7Wb1xN/IMG-20250615-144026-286.jpg"
+            alt="Verified Badge">
+    </div>
+
+</div>
 
 <script>
 const dropdown = document.getElementById("dropdown");
